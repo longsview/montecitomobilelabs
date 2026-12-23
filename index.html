@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montecito Mobile Labs LLC · Mobile, AI and connected product engineering</title>
+<meta name="description" content="Montecito Mobile Labs LLC is a software studio in Montecito, California. We make the iOS apps Skymoji and RememberMe and provide principal-led engineering for mobile, AI, connected products and full-stack systems.">
+<link rel="canonical" href="https://montecitomobilelabs.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Montecito Mobile Labs">
+<meta property="og:description" content="Build what matters. Ship it right. Principal-led engineering for mobile, AI, connected products and full-stack systems.">
+<meta property="og:url" content="https://montecitomobilelabs.com/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Montecito Mobile Labs LLC",
+  "url": "https://montecitomobilelabs.com/",
+  "email": "hello@montecitomobilelabs.com",
+  "address": {"@type": "PostalAddress", "addressLocality": "Montecito", "addressRegion": "CA", "addressCountry": "US"},
+  "brand": [
+    {"@type": "Brand", "name": "Skymoji", "url": "https://apps.apple.com/us/app/skymoji-emoji-weather/id6829672711"},
+    {"@type": "Brand", "name": "RememberMe", "url": "https://remembermechat.com"}
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#fafafa; --panel:#f4f4f4; --line:#e6e6e6; --ink:#000; --ink2:#212121;
+  --muted:#6d6d6d; --soft:#aeaeae; --sand:#e3caa6;
+  --font: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --pad: clamp(20px, 5vw, 72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1296px;margin:0 auto;padding:0 var(--pad)}
+
+/* Nav */
+header{position:sticky;top:0;z-index:10;background:rgba(250,250,250,.85);backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{font-weight:500;letter-spacing:-.01em;text-decoration:none;font-size:15px}
+nav{display:flex;gap:clamp(14px,2.4vw,28px)}
+nav a{text-decoration:none;font-size:14px;color:var(--ink2)}
+nav a:hover{color:var(--muted)}
+
+/* Hero */
+.hero{background:var(--bg);padding:clamp(48px,9vw,120px) 0 clamp(40px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}
+.hero h1{font-size:clamp(52px,7.6vw,108px);font-weight:400;letter-spacing:-.045em;line-height:.95}
+.hero .lede h2{font-size:clamp(28px,3.4vw,44px);font-weight:400;letter-spacing:-.03em;line-height:1.1;margin-bottom:20px}
+.hero .lede p{color:var(--muted);font-size:16px;max-width:440px;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;text-decoration:none;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;transition:opacity .2s}
+.btn:hover{opacity:.8}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Sections */
+section{padding:clamp(64px,9vw,120px) 0}
+.head{display:grid;grid-template-columns:1fr 1.4fr;gap:32px;margin-bottom:clamp(32px,5vw,56px);align-items:start}
+.label{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:17px}
+.label::before{content:"";width:44px;height:1px;background:var(--soft)}
+.head p{font-size:clamp(20px,2.2vw,26px);letter-spacing:-.02em;line-height:1.3;text-align:right;color:var(--ink2)}
+
+/* Apps */
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.app{background:var(--panel);border-radius:20px;padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:20px;text-decoration:none;transition:transform .25s ease, background .25s}
+.app:hover{transform:translateY(-3px);background:#efefef}
+.app img{width:88px;height:88px;border-radius:20px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.app h3{font-size:30px;font-weight:400;letter-spacing:-.03em}
+.app p{color:var(--muted);font-size:16px;max-width:460px}
+.app .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink2)}
+.tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:#e6e6e6;color:var(--muted);padding:4px 8px;border-radius:4px}
+
+/* Work */
+.work{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:28px;min-height:220px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:24px;font-weight:400;letter-spacing:-.02em;margin-top:auto}
+.card p{color:var(--muted);font-size:15px}
+.card .tag{align-self:flex-start}
+
+/* Services */
+.svc{border-top:1px solid var(--line)}
+.svc li{list-style:none;display:grid;grid-template-columns:80px 1fr 1.3fr;gap:24px;padding:32px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.svc .n{color:var(--soft);font-size:13px;font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.svc h3{font-size:clamp(20px,2.2vw,28px);font-weight:400;letter-spacing:-.02em}
+.svc p{color:var(--muted)}
+
+/* About */
+.about{background:var(--bg)}
+.about .grid{display:grid;grid-template-columns:1fr 1.4fr;gap:48px}
+.about h2{font-size:clamp(32px,4vw,52px);font-weight:400;letter-spacing:-.035em;line-height:1.05}
+.about .body p{font-size:18px;color:var(--ink2);margin-bottom:28px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:56px}
+.stat{background:#fff;padding:24px}
+.stat b{display:block;font-size:28px;font-weight:400;letter-spacing:-.03em;margin-bottom:10px}
+.stat span{display:block;font-size:14px;font-weight:500}
+.stat small{display:block;color:var(--muted);font-size:13px}
+
+/* How we work */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--panel);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:56px;min-height:280px}
+.step q{font-size:24px;letter-spacing:-.02em;line-height:1.25;quotes:"\201C" "\201D"}
+.step q::before{color:var(--soft)}
+.step div{margin-top:auto}
+.step b{font-size:14px;font-weight:500;display:block;margin-bottom:6px}
+.step p{color:var(--muted);font-size:14px}
+
+/* Footer */
+footer{background:#000;color:#fff;padding:clamp(64px,9vw,120px) 0 40px}
+footer h2{font-size:clamp(64px,13vw,184px);font-weight:400;letter-spacing:-.06em;line-height:.9;color:var(--sand);margin-bottom:clamp(40px,6vw,80px)}
+.contact{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:48px;border-bottom:1px solid #333}
+.contact a.mail{font-size:clamp(20px,2.4vw,30px);letter-spacing:-.02em;text-decoration:none;border-bottom:1px solid #555}
+.contact a.mail:hover{border-color:var(--sand)}
+.contact h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a8a8a;font-weight:500;margin-bottom:12px}
+.contact p, .contact li{font-size:14px;color:#d0d0d0;list-style:none;line-height:1.9}
+.contact li a{text-decoration:none}
+.contact li a:hover{color:var(--sand)}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;font-size:13px;color:#8a8a8a}
+
+@media (max-width:860px){
+  .hero .wrap,.head,.about .grid,.contact{grid-template-columns:1fr}
+  .head p{text-align:left}
+  .apps,.work,.how{grid-template-columns:1fr}
+  .svc li{grid-template-columns:48px 1fr;gap:8px 16px}
+  .svc li p{grid-column:2}
+  nav a.hide-sm{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.app{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Montecito Mobile Labs</a>
+    <nav aria-label="Main">
+      <a href="#apps">Apps</a>
+      <a href="#work" class="hide-sm">Work</a>
+      <a href="#services">Services</a>
+      <a href="#about" class="hide-sm">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Montecito<br>Mobile Labs</h1>
+      <div class="lede">
+        <h2>Build what matters.<br>Ship it right.</h2>
+        <p>Principal-led engineering for mobile, AI, connected products, and full-stack systems. We make our own apps and help teams move from complex problems to dependable software, quickly and thoughtfully.</p>
+        <div class="ctas">
+          <a class="btn" href="#contact">Start a conversation</a>
+          <a class="btn ghost" href="#apps">See our apps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="wrap">
+      <div class="head">
+        <div class="label">Our apps</div>
+        <p>Apps we design, build, and publish ourselves.</p>
+      </div>
+      <div class="apps">
+        <a class="app" href="https://apps.apple.com/us/app/skymoji-emoji-weather/id6829672711">
+          <img src="img/skymoji.png" alt="Skymoji app icon" width="88" height="88">
+          <h3>Skymoji</h3>
+          <p>Emoji weather for iPhone, iPad, and Apple Watch. Your forecast as a living, animated emoji sky, with widgets, complications, and a daily weather quiz.</p>
+          <div class="meta"><span>Download on the App Store &rarr;</span><span class="tag">iOS</span></div>
+        </a>
+        <a class="app" href="https://remembermechat.com">
+          <img src="img/rememberme.png" alt="RememberMe app icon" width="88" height="88">
+          <h3>RememberMe</h3>
+          <p>A gentle way to keep hearing from someone you've lost. RememberMe learns from your real messages with a loved one so you can keep texting with them.</p>
+          <div class="meta"><span>Visit remembermechat.com &rarr;</span><span class="tag">Web &amp; SMS</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <div class="label">Selected work</div>
+        <p>Work across mobile, AI, connected hardware, and full-stack product systems.</p>
+      </div>
+      <div class="work">
+        <article class="card"><span class="tag">AR · Apple frameworks</span><h3>Bay Lens</h3><p>An AR golf experience built with modern Apple frameworks, bringing live course context and shot insight directly into the camera.</p></article>
+        <article class="card"><span class="tag">Real-time · Scale</span><h3>Swipe Night</h3><p>Interactive, real-time storytelling for Tinder, engineered to turn shared choices into conversation and connection at massive scale.</p></article>
+        <article class="card"><span class="tag">Connected devices</span><h3>Pax Labs</h3><p>A connected-device platform aligning Bluetooth and Wi-Fi communication, mobile applications, APIs, and hardware state.</p></article>
+        <article class="card"><span class="tag">Consumer audio</span><h3>Pandora Premium</h3><p>Mobile product development for a large-scale consumer audio platform, focused on dependable subscription and playback experiences.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <div class="label">Services</div>
+        <p>From first architecture decisions to long-term platform ownership, we provide senior engineering where it creates the most leverage.</p>
+      </div>
+      <ol class="svc">
+        <li><span class="n">01</span><h3>Mobile App Development</h3><p>Native iOS and Android applications, feature development, architecture, performance, and polished user experiences.</p></li>
+        <li><span class="n">02</span><h3>AI Product Development</h3><p>Practical AI features and workflows integrated into real products, backed by thoughtful UX and dependable systems.</p></li>
+        <li><span class="n">03</span><h3>Connected Products</h3><p>Bluetooth, Wi-Fi, device synchronization, and mobile experiences that keep software and hardware working together.</p></li>
+        <li><span class="n">04</span><h3>Full-Stack &amp; Platform Engineering</h3><p>Web, backend, APIs, incident readiness, upgrades, maintenance, and clean handoffs for the teams that own what comes next.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="grid">
+        <div><div class="label" style="margin-bottom:24px">About</div><h2>Principal-led engineering</h2></div>
+        <div class="body">
+          <p>Montecito Mobile Labs brings 25 years of software experience and 15 years of mobile expertise to ambitious product teams. We work across iOS, Android, web, backend systems, APIs, AI, and connected hardware, combining hands-on delivery with the judgment to make sound technical decisions.</p>
+          <a class="btn" href="#contact">Start a conversation</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>25 years</b><span>Product &amp; Platform Leadership</span><small>From strategy through delivery</small></div>
+        <div class="stat"><b>15 years</b><span>Mobile Engineering</span><small>Native iOS and Android</small></div>
+        <div class="stat"><b>End to end</b><span>Full-Stack Delivery</span><small>Web, backend, APIs, and integrations</small></div>
+        <div class="stat"><b>Built to last</b><span>Long-Term Partnership</span><small>Features, maintenance, upgrades, and support</small></div>
+        <div class="stat"><b>No lock-in</b><span>Clean Handoff</span><small>Architecture, documentation, and team enablement</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head">
+        <div class="label">How we work</div>
+        <p>Senior engineering should create momentum now and leave the product stronger for whatever comes next.</p>
+      </div>
+      <div class="how">
+        <div class="step"><q>Start with the real problem.</q><div><b>Clarity first</b><p>Align goals, constraints, users, and technical reality before committing to a solution.</p></div></div>
+        <div class="step"><q>Ship in focused increments.</q><div><b>Momentum matters</b><p>Create visible progress quickly, validate decisions early, and adjust with evidence.</p></div></div>
+        <div class="step"><q>Build for the team that inherits it.</q><div><b>Ownership without lock-in</b><p>Use understandable architecture, documentation, and a clean handoff.</p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Stay connected</h2>
+    <div class="contact">
+      <div>
+        <h4>Contact</h4>
+        <a class="mail" href="mailto:hello@montecitomobilelabs.com">hello@montecitomobilelabs.com</a>
+        <p style="margin-top:16px">Montecito, California · Working with teams worldwide</p>
+      </div>
+      <div>
+        <h4>Apps</h4>
+        <ul>
+          <li><a href="https://apps.apple.com/us/app/skymoji-emoji-weather/id6829672711">Skymoji</a></li>
+          <li><a href="https://remembermechat.com">RememberMe</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; <span id="y">2027</span> Montecito Mobile Labs LLC. RememberMe is a d/b/a of Montecito Mobile Labs LLC.</span>
+      <span>Montecito, CA, USA</span>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent=Math.max(2027,new Date().getFullYear());</script>
+</body>
+</html>
